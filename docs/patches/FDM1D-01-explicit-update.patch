@@ -1,0 +1,31 @@
+--- original/cfd/SOLVER-FDM-1D-IMP-EXP (1).FOR
++++ solvers/fdm1d/SOLVER-FDM-1D-IMP-EXP.FOR
+@@ -160,13 +160,14 @@
+ 					SC(I)=SC(I)+AP(I)*REL*F(I,NF)
+ 				ENDIF
+ 				IF(IMP.EQ.0)THEN
++					SPI=AP(I)
+ 					ANB_SUM=AE(I)+AW(I)
+-					IF((APT-ANB_SUM).LT.0.0)THEN
++					IF((APT-ANB_SUM+SPI).LT.0.0)THEN
+ 						WRITE(*,*)'SOLUTION WILL BE UNSTABLE'
+ 						STOP
+ 					ENDIF
+ 					AP(I)=APO
+-					SC(I)=SC(I)+(APT-ANB_SUM)*FOLD(I,NF)
++					SC(I)=SC(I)+(APT-ANB_SUM+SPI)*FOLD(I,NF)
+ 				ENDIF
+  51			CONTINUE
+ C
+@@ -215,9 +216,11 @@
+ C***********************************************************************
+ 	ENTRY EXPLICIT
+ C
++	DO 54 I=2,L2
+ 	SUM1=AE(I)*FOLD(I+1,NF)+AW(I)*FOLD(I-1,NF)
+ 	TNUM=SC(I)+SUM1
+ 	F(I,NF)=TNUM/AP(I)
++ 54	CONTINUE
+ C
+ 	RETURN
+ 	END

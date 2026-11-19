@@ -1,0 +1,7 @@
+# Hortmann, Peric & Scheuerer (1990), "Finite volume multigrid prediction of laminar natural convection:
+# bench-mark solutions", Int. J. Numer. Methods Fluids 11:189-207. Richardson-extrapolated mean Nusselt numbers.
+# SECONDARY transcription: Gjesdal, Wasberg & Andreassen (2003), arXiv:physics/0305049, Table 1 (read 2026-11-18),
+# where an independent spectral-element solution gives the same three values. Original paper not read.
+# Same problem as de Vahl Davis (1983): Pr=0.71, Boussinesq, square cavity, side heated.
+quantity,Ra1e4,Ra1e5,Ra1e6
+Nu_mean,2.245,4.522,8.825
